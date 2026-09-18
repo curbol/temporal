@@ -1,7 +1,5 @@
 # Build Guide
 
-Building a Temporal from bare PCBs to a flashed, working keyboard.
-
 > [!TIP]
 > [Typeractive's Corne wireless build guide](https://docs.typeractive.xyz/build-guides/corne-wireless) covers a similar board and has videos that may be helpful.
 
@@ -9,33 +7,9 @@ Building a Temporal from bare PCBs to a flashed, working keyboard.
 
 ### Choose Your Build
 
-Four decisions settle everything you order and print. Only the first two change which
-files you need; the switch generation and whether you socket or solder are yours to make
-at assembly time, because one case covers all of them.
-
-```mermaid
-flowchart TD
-    A["Full pinky column?"] -->|"Keep it: 40-42 keys"| B42["42"]
-    A -->|"Snap it off: 36-38 keys"| B38["38"]
-    B42 --> C{"Top plate and back:<br/>printed or FR-4?"}
-    B38 --> C
-    C -->|"3D printed"| P["Order temporal.zip<br/><br/>Print from cases/NN/:<br/>left.stl + right.stl<br/>top_plate.stl x2<br/><br/>Print from cases/:<br/>mcu_cover.stl x2"]
-    C -->|"FR-4 plates"| F{"Silkscreen branding<br/>on the top plate?"}
-    F -->|"Keep it"| F1["Order temporal.zip<br/>top_plate_NN.zip<br/>back_plate_NN.zip<br/>mcu_cover.zip"]
-    F -->|"Stealth"| F2["Order temporal.zip<br/>top_plate_NN_stealth.zip<br/>back_plate_NN.zip<br/>mcu_cover.zip"]
-    P --> K{"Tenting kickstand?"}
-    K -->|"Yes"| K1["Print kickstand_left.stl<br/>+ kickstand_right.stl<br/>instead of left/right"]
-    K -->|"No"| K2["Done"]
-```
-
-Gerber zips are in [`gerbers/`](/gerbers/); `NN` is your key count. Every build needs
-`temporal.zip`, which is the main PCB, twice. [docs/bom.md](/docs/bom.md) lists the
+Gerber zips are in [`gerbers/`](/gerbers/); Every build needs
+`temporal.zip`, which is the main PCB. [docs/bom.md](/docs/bom.md) lists the
 components.
-
-One 3D-printed case fits every switch and mounting combination: it carries the pockets
-for Choc v1 posts, the Choc v2 centre boss and stabilizer pin, hotswap sockets, and
-directly soldered switch pins all at once. At a 2.35mm floor they are all blind, so the
-bottom face is solid whichever build you do.
 
 ### Key Configuration
 
