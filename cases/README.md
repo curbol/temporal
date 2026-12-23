@@ -30,20 +30,7 @@ fused to the case for tenting.
 [The build guide](../docs/build-guide.md#choose-your-build) walks through this alongside
 the PCB and plate choices, and [docs/bom.md](../docs/bom.md) lists the hardware.
 
-## One case, every build
-
-There is no variant to choose. The case carries the clearances for all four switch and
-mounting combinations at once:
-
-- Choc v1 centre and side posts
-- the Choc v2 centre boss and its corner stabilizer pin
-- hotswap sockets, which stand 1.95mm off the back of the PCB
-- the pins of switches soldered straight to the board
-
-The floor is 2.35mm, which is the socket depth plus a 0.4mm skin. That makes every one
-of those pockets blind, so the bottom face is solid and none of them shows through.
-
-Print the halves bottom-down. Every pocket opens upward, so nothing needs support.
+The case carries clearances for all variants. Print the halves bottom-down. Nothing needs support.
 
 ## FR-4 alternative
 
