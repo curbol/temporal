@@ -12,12 +12,10 @@
     "js-yaml": "^4.1.0"
   },
   "devDependencies": {
-    "@jscad/cli": "^1.10.0",
+    "@jscad/csg": "^0.7.0",
     "ergogen": "^4.1.0",
     "eslint": "^10.9.1",
-    "globals": "^17.11.0"
-  },
-  "overrides": {
-    "xmldom": "npm:@xmldom/xmldom@^0.9.12"
+    "globals": "^17.11.0",
+    "manifold-3d": "^4.0.0"
   }
 }

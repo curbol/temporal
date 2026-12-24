@@ -1417,10 +1417,8 @@ cases:
       extrude: m2_insert_hole_depth
       shift: [0, 0, m2_insert_post_height - m2_insert_hole_depth]
 
-  # Every floor pocket comes out in one subtraction. JSCAD splits the floor polygon
-  # along each cutter wall plane, extended clear across the board, once per boolean,
-  # and leaves reversed coplanar slivers on the cut boundaries. Unioning the cutters
-  # first keeps that to a single split pass and the floor face to one orientation.
+  # Every floor pocket comes out in one subtraction: the cutters for each hand and
+  # key count are unioned here, and the case subtracts the whole set once.
   _floor_cutouts_38_left:
     - +_m2_nut_depth_cutouts
     - +_diode_depth_cutouts

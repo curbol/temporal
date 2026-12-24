@@ -54,7 +54,7 @@ Any Choc-compatible keycap fits. [KLP Lame Keycaps](https://github.com/braindefe
 
 ### Setup
 
-1. Install dependencies (OpenSCAD, KiCad, zip/unzip, [Maple Mono NF](https://github.com/subframe7536/maple-font) font, and KiCad plugins):
+1. Install dependencies (KiCad, zip/unzip, [Maple Mono NF](https://github.com/subframe7536/maple-font) font, and KiCad plugins):
 
 ```bash
 make deps

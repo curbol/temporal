@@ -306,9 +306,9 @@ comment of `ergogen/config.yaml` (lines 1-11), `pcbs/temporal/README.md`,
    creeping back into a case name, which would mean the single case has been
    split again.
    *Check:* `find cases -name '*_m_right*'` must return nothing;
-   `scripts/convert_jscad.js:45-61` (`outputRelPath`, whose two regexes are
-   the whole mapping, with the unmatched fallthrough at `:60`), `:88` and
-   `:128` (the mirror). Pair every `_left` against its `_m_right` in the
+   `scripts/convert_jscad.js:170-192` (`outputRelPath`, whose two regexes are
+   the whole mapping, with the unmatched-name error at `:189-191`) and
+   `:222-223` (the mirror). Pair every `_left` against its `_m_right` in the
    `cases:` section of `ergogen/config.yaml`. The current state is 48 `cases:`
    keys, 11 of them exported, producing 11 STLs: two counts times
    plain-or-kickstand times two hands, plus two `top_plate` and one
@@ -591,14 +591,14 @@ comment of `ergogen/config.yaml` (lines 1-11), `pcbs/temporal/README.md`,
   footprints emit (`ergogen/config.yaml:1641-1642` and the other `via_size` /
   `via_drill` sites) use the same units, and that the silkscreen fill-in at
   `:63-67` matches what the boards actually carry. Tier 2.
-- `scripts/convert_jscad.js:45-61`: `outputRelPath` is the whole
-  case-name-to-directory mapping, and an unmatched name falls through to
-  `${baseName}.stl` at the top of `cases/` with no warning (`:60`). Verify
+- `scripts/convert_jscad.js:170-192`: `outputRelPath` is the whole
+  case-name-to-directory mapping, and an unmatched name stops the conversion
+  with an error (`:189-191`). Verify
   both regexes against every exported key in the `cases:` section, and that
   the variant regex's optional `kickstand` group cannot swallow part of the
   hand token. Tier 1 if a case STL can land outside its count folder, since a
   builder picks a file by path.
-- `scripts/convert_jscad.js:94-119`: three regexes patch arc resolution into
+- `scripts/convert_jscad.js:33-59`: three regexes patch arc resolution into
   Ergogen's emitted JSCAD, matching exact key order and exact JSON quoting.
   Confirm each still matches what the installed Ergogen emits by grepping
   `ergogen/output/cases/*.jscad`, and note that a silent non-match degrades
@@ -809,7 +809,7 @@ rotation math in `generate_jlcpcb_files.js:124-140` and `:254-276`, the mirror
 math in `generate_layout.js:150-165`, the arc-extreme math in
 `add_ground_planes.js:24-56`, the s-expression block extraction in
 `create_stealth_variants.js:27-66` and `fix_silkscreen_width.js:33-49`, and
-the name-to-directory mapping in `convert_jscad.js:45-61`. Also uncovered:
+the name-to-directory mapping in `convert_jscad.js:170-192`. Also uncovered:
 nothing asserts that a value the YAML owns has not been duplicated as a
 literal elsewhere, nothing compares the `.kicad_pro` keys outside
 `check_kicad_pro.js`'s `OWNED_PATHS`, and nothing regenerates the STLs, so
@@ -956,7 +956,7 @@ boundaries, which no single agent could do:
 4. **Handedness and variants (invariant 4).** List every key in the `cases:`
    section of `ergogen/config.yaml:1311-1617`; there are 48 today, 11 of them
    exported. For each `_left`, find its `_m_right` and diff their bodies. Then
-   run each exported name through `scripts/convert_jscad.js:45-61` by hand and
+   run each exported name through `scripts/convert_jscad.js:170-192` by hand and
    confirm the path it produces matches a file currently in `cases/`, and that
    nothing in `cases/` lacks a source. Do the same across the 38 and 42 pairs,
    and across `pcbNames()` versus the directories in `pcbs/` (the two stealth

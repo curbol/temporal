@@ -9,13 +9,13 @@ A hardware repo, not a software one. It builds a 36-42 key split ergonomic keybo
 ## Commands
 
 ```bash
-make deps      # Install openscad, kicad, zip/unzip, Maple Mono NF, and the ViaStitching KiCad plugin
+make deps      # Install kicad, zip/unzip, Maple Mono NF, and the ViaStitching KiCad plugin
 make gen       # Full build: clean → ergogen → post-process → renders → gerbers → JLCPCB → STLs
-make check     # Parse + lint + build + DRC + embedded-font + zone-fill + reproducibility checks (what CI runs)
+make check     # Parse + lint + build + DRC + embedded-font + zone-fill + case-mesh + reproducibility checks (what CI runs)
                # Reproducibility covers temporal.json, jlcpcb/, the .kicad_pro/.kicad_dru files, and gerbers/
 make gerbers   # Export + zip gerbers for every pcbs/*/*.kicad_pcb
 make assembly  # Regenerate jlcpcb/ BOM + CPL from pcbs/temporal
-make convert   # JSCAD → STL only (slowest stage; minutes)
+make convert   # JSCAD → STL only (cases/ meshes built with Manifold)
 make clean     # Delete ergogen/output, cases/, gerbers/, jlcpcb/, and all of pcbs/ EXCEPT pcbs/temporal
 ```
 
@@ -48,7 +48,7 @@ Build pipeline as run by `make gen`:
    - `copy_pcb_if_missing.sh` copies Ergogen PCBs into `pcbs/<name>/` **only if absent**.
    - `setup_kicad_project.js` writes `.kicad_pro` and `.kicad_dru` files from `scripts/kicad_config.yaml`.
    - `create_stealth_variants.js` derives `top_plate_{38,42}_stealth` from the generated top plates by stripping silkscreen text and the now-unused embedded fonts. The glyph-shaped copper keepouts stay: stealth drops the white ink but keeps the lettering as an outline in the ground pour.
-3. Renders (`kicad-cli pcb render`), gerbers, JLCPCB BOM/CPL, then `convert_jscad.js` for STLs.
+3. Renders (`kicad-cli pcb render`), gerbers, JLCPCB BOM/CPL, then `convert_jscad.js` for STLs. It runs Ergogen's JSCAD case scripts with JSCAD only tracing outlines into points and every boolean, extrusion and transform done by Manifold (`manifold-3d`), because JSCAD's own booleans leave open, sliver-filled meshes that print services reject. `scripts/check_case_meshes.js` (run by `make check`) fails on any STL in `cases/` that is not a closed solid.
 
 `pcbs/temporal/` is hand-routed and deliberately never overwritten: `make clean` skips it and `copy_pcb_if_missing.sh` won't clobber it. Traces added manually in KiCad live only there. To regenerate it you must `rm -rf pcbs/temporal` first, and the manual routing has to be redone (see `pcbs/temporal/README.md`). All other `pcbs/*` directories are disposable.
 

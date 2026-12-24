@@ -26,7 +26,7 @@ endif
 # Install all dependencies
 deps:
 	npm install
-	@for entry in "openscad:openscad" "kicad-cli:kicad" "zip:zip" "unzip:unzip"; do \
+	@for entry in "kicad-cli:kicad" "zip:zip" "unzip:unzip"; do \
 		bin=$${entry%%:*}; pkg=$${entry##*:}; \
 		if command -v $$bin >/dev/null 2>&1; then \
 			echo "$$pkg already installed"; \
@@ -113,7 +113,7 @@ gen:
 	$(MAKE) --no-print-directory gerbers; \
 	next "Generating JLCPCB assembly files..."; \
 	$(MAKE) --no-print-directory assembly; \
-	next "Converting cases to STL (this can take a few minutes)..."; \
+	next "Converting cases to STL..."; \
 	$(MAKE) --no-print-directory convert; \
 	echo ""; \
 	echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"; \
@@ -159,7 +159,7 @@ gerbers:
 
 # Verify the sources parse, the config builds, the boards pass DRC with every
 # silkscreen face resolving, the pours in pcbs/ still match the current DRC rules
-# and zone settings,
+# and zone settings, every case STL is a closed solid,
 # and every committed derived artifact still matches what its source produces:
 # temporal.json, the JLCPCB files, the KiCad project and rule files, the stealth
 # top plates, and the gerbers
@@ -196,6 +196,7 @@ check:
 	echo "✓ Boards carry their own silkscreen fonts"
 	@node scripts/check_zone_fills.js
 	@node scripts/check_zone_settings.js
+	@node scripts/check_case_meshes.js
 	@set -e; \
 	SNAPSHOT=$$(mktemp -d); \
 	trap 'rm -rf "$$SNAPSHOT"' EXIT; \
